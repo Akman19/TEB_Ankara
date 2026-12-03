@@ -2,10 +2,17 @@ Web sitesi haftalık videolar drive linki: https://drive.google.com/drive/folder
 
 **Hafta 4: Videosu internet kaynaklı birkaç dakika geç yüklendi 
 
+TEB ANKARA ÖĞRENCİ TOPLULUĞU - WEB SİTESİ 
+Ders: BLM2537 Ağ Tabanlı Programlamaya Giriş
+Geliştirici: Kazım Can Akman
+
+Bu proje, TEB Ankara Öğrenci Topluluğu'nun web sitesidir. Üyeler ve topluluğu merak eden kişilerin; etkinlikleri, duyuruları, sosyal sorumluluk projelerini, sponsorları ve yönetim kurulunu tek bir yerden takip edebilir.
+
+
 #Site nasıl çalışıyor?
 Site sadece HTML, CSS ve JavaScript ile yazılıyor; sunucu yok. Tüm sayfalarda aynı header ve footer bulunuyor.
 
-Depoyu indirin, klasörü VS Code’da açın, index.html’ye sağ tıklayıp Open with Live Server deyin.”
+Repoyu indirin, klasörü VS Code’da açın, index.html’ye sağ tıklayıp Open with Live Server deyin.”
 
 Ana Sayfa (index.html)
 
