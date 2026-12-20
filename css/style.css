@@ -468,6 +468,7 @@ main h2 {
     object-fit: contain;  
 }
 
+
 @media (max-width: 1000px) {
     #giris {
         flex-direction: column;
@@ -1312,7 +1313,7 @@ main h2 {
 @media (max-width: 1000px) {
     #bize-ulasin {
         grid-template-columns: 1fr;
-    }
+    }   
 }
 
 @media (max-width: 768px) {
@@ -1493,6 +1494,25 @@ main h2 {
 
 #duyuru-formu button:hover {
     background: green;
+}
+
+.sil-buton {
+    float: right;
+    margin-left: 12px;
+    padding: 0 15px;
+    border: 2px solid var(--kirmizi);
+    border-radius: 999px;
+    background: none;
+    color: var(--kirmizi);
+    font: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sil-buton:hover {
+    background: var(--kirmizi);
+    color: var(--beyaz);
 }
 
 @media (max-width: 768px) {
