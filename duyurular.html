@@ -44,7 +44,7 @@
         <div id="duyuru-icerik">
             
             <section id="duyuru-button">
-                <button type="button" data-kategori="tumu">Tümü</button>
+                <button type="button" class="secili" data-kategori="tumu">Tümü</button>
                 <button type="button" data-kategori="hatirlatma">Hatırlatma</button>
                 <button type="button" data-kategori="topluluk">Topluluk</button>
                 <button type="button" data-kategori="etkinlik">Etkinlik</button>
@@ -121,7 +121,7 @@
             <aside id="duyuru-yonetimi">
                 <h2>Duyuru Ekle</h2>
                 <p>Bu alan demodur. Eklenen duyurular yalnızca bu tarayıcıda(localStorage) saklanır.</p>
-                <form id="duyuru-formu">
+                <form id="duyuru-formu" novalidate>
                     <div>
                         <label for="duyuru-baslik">Başlık</label>
                         <input id="duyuru-baslik" name="baslik" type="text" maxlength="100">
