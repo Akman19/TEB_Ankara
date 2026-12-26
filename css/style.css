@@ -1398,7 +1398,7 @@ main h2 {
     cursor: pointer;
 }
 
-#duyuru-button button:first-child, #duyuru-button button:hover {
+#duyuru-button .secili, #duyuru-button button:hover {
     background: var(--lacivert);
     color: var(--krem);
 }
@@ -1513,6 +1513,10 @@ main h2 {
 .sil-buton:hover {
     background: var(--kirmizi);
     color: var(--beyaz);
+}
+
+#duyuru-icerik #duyurular {
+    align-content: start;
 }
 
 @media (max-width: 768px) {
