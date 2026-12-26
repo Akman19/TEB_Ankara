@@ -32,6 +32,8 @@ function duyurulariGoster() {
             duyurulariGoster();
         });
     });
+
+    document.querySelector("#duyuru-button .secili").click();
 }
 
 if (form) {
@@ -46,11 +48,71 @@ if (form) {
             metin: document.querySelector("#duyuru-metin").value,
             tarih: new Date().toLocaleDateString("tr-TR")
         };
+        
+        let hatalar = [];
+        if (duyuru.baslik.trim() === "") hatalar.push("Başlık boş olamaz.");
+        if (duyuru.kategori === "") hatalar.push("Kategori seçin.");
+        if (duyuru.metin.trim() === "") hatalar.push("Metin boş olamaz.");
+
+        if (hatalar.length > 0) {
+            alert(hatalar.join("\n"));
+            return;
+        }
 
         duyuruListesi.push(duyuru);
         localStorage.setItem("kayitliDuyurular", JSON.stringify(duyuruListesi));
 
         form.reset();
         duyurulariGoster();
+    });
+}
+
+//DUYURU FİLTRESİ
+let filtreButonlari = document.querySelectorAll("#duyuru-button button");
+
+filtreButonlari.forEach(function (filtreButonu) {
+    filtreButonu.addEventListener("click", function () {
+        let secilen = filtreButonu.dataset.kategori;
+
+        filtreButonlari.forEach(function (digerButon) {
+            digerButon.classList.remove("secili");
+        });
+        filtreButonu.classList.add("secili");
+
+        document.querySelectorAll("#duyurular article").forEach(function (duyuru) {
+            if (secilen === "tumu" || duyuru.dataset.kategori === secilen) {
+                duyuru.style.display = "";
+            } else {
+                duyuru.style.display = "none";
+            }
+        });
+    });
+});
+
+//İLETİŞİM FORMU DOĞRULAMA
+let iletisimFormu = document.querySelector("#iletisim-formu");
+
+if (iletisimFormu) {
+    iletisimFormu.addEventListener("submit", function (olay) {
+        olay.preventDefault();
+
+        let ad = document.querySelector("#name-surname").value.trim();
+        let eposta = document.querySelector("#e-posta").value.trim();
+        let konu = document.querySelector("#mesaj-turu").value;
+        let mesaj = document.querySelector("#mesaj").value.trim();
+
+        let hatalar = [];
+        if (ad === "") hatalar.push("Ad - Soyad boş olamaz.");
+        if (!eposta.includes("@") || !eposta.includes(".")) hatalar.push("Geçerli bir e-posta adresi girin.");
+        if (konu === "") hatalar.push("Konu başlığı seçin.");
+        if (mesaj.length < 10) hatalar.push("Mesaj en az 10 karakter olmalı.");
+
+        if (hatalar.length > 0) {
+            alert(hatalar.join("\n"));
+            return;
+        }
+
+        alert("Mesajınız alındı, teşekkürler!");
+        iletisimFormu.reset();
     });
 }
